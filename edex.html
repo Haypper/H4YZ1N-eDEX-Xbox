@@ -1,15 +1,15 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#04090d;color:#bfefff;font-family:Consolas,monospace;overflow:hidden}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#c8f6ff;font-family:Consolas,monospace;overflow:hidden}
 #boot{position:fixed;inset:0;background:#04090d;padding:40px;font-size:18px;white-space:pre-wrap;z-index:9}
-#grid{display:none;grid-template-columns:300px 1fr 300px;grid-template-rows:1fr 210px;height:100vh;gap:6px;padding:6px}
-.panel{border:1px solid #176b8c;background:rgba(6,26,38,.9);padding:10px;overflow:hidden;position:relative}
+#grid{display:none;grid-template-columns:24vw 1fr 20vw;grid-template-rows:1fr 24vh;height:100vh;gap:8px;padding:3vh 3.5vw}
+.panel{border:1px solid #176b8c;background:rgba(0,12,18,.92);padding:10px;overflow:hidden;position:relative}
 .panel:before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-top:2px solid #5df;border-left:2px solid #5df}
 h3{margin:0 0 8px;color:#5df;font-size:13px;letter-spacing:3px}
 .bar{height:7px;background:#0d2b3d;margin:3px 0 10px}.fill{height:100%;background:#2fd4ff;transition:width .5s}
 #term{white-space:pre-wrap;font-size:16px;line-height:1.4;height:100%;overflow-y:auto}
-#kbd{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:100%}
-.key{border:1px solid #176b8c;display:flex;align-items:center;justify-content:center;color:#bfefff;background:rgba(6,26,38,.95);font-size:15px}
+#kbd{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:100%}
+.key{border:1px solid #0e4a63;display:flex;align-items:center;justify-content:center;color:#bfefff;background:rgba(6,26,38,.95);font-size:15px}
 .key:active{background:#176b8c}
 .big{font-size:40px;color:#fff}.row{display:flex;justify-content:space-between}
 </style></head><body>
@@ -23,7 +23,9 @@ h3{margin:0 0 8px;color:#5df;font-size:13px;letter-spacing:3px}
   <p>DISK</p><div class="bar"><div class="fill" id="disk" style="width:62%"></div></div></div>
  <div class="panel"><h3>TERMINAL</h3><div id="term"></div></div>
  <div class="panel"><h3>STATUS</h3><p id="date"></p><p>USER: H4YZ1N</p><p>SHELL: eDEX</p>
-  <p>UPTIME: <span id="up">0</span>s</p><p>THEME: tron</p><p>SOUND: on</p></div>
+  <p>UPTIME: <span id="up">0</span>s</p><p>THEME: kali</p><pre style="color:#5df">  /\_/\
+ ( o.o )
+  &gt; ^ &lt; KALI</pre><p>SOUND: on</p></div>
  <div class="panel" style="grid-column:1/4"><div id="kbd"></div></div>
 </div>
 <script>
@@ -73,7 +75,7 @@ function run(){
  line='';prompt();
 }
 function type(c){line+=c;term.textContent+=c;beep(900,0.03)}
-var keys='1234567890-=QWERTYUIOP[]ASDFGHJKL;ZXCVBNM,.'.split('');
+var keys=['1','2','3','4','5','6','7','8','9','0','-','=','Q','W','E','R','T','Y','U','I','O','P','[',']','A','S','D','F','G','H','J','K','L',';','Z','X','C','V','B','N','M',',','.','/'];
 var kbd=document.getElementById('kbd');
 keys.forEach(function(k){var d=document.createElement('div');d.className='key';d.textContent=k;
  d.onclick=function(){type(k.toLowerCase())};kbd.appendChild(d)});
