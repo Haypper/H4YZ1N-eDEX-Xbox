@@ -43,7 +43,8 @@ var term=document.getElementById('term'),line='',start=Date.now();
 function prompt(){term.textContent+='H4YZ1N@xbox:~$ ';term.scrollTop=term.scrollHeight}
 function print(s){term.textContent+=s+'\n';term.scrollTop=term.scrollHeight}
 var cmds={
- help:function(){print('help clear date whoami xbox echo neofetch sound boot exit')},
+ help:function(){print('help clear date whoami xbox echo neofetch sound boot exit')
+  print('kali: nmap sqlmap hydra wpscan gobuster nikto john hashcat aircrack metasploit')},
  clear:function(){term.textContent=''},
  date:function(){print(new Date().toLocaleString('pt-BR'))},
  whoami:function(){print('H4YZ1N · @XzFelipeZs')},
@@ -51,7 +52,17 @@ var cmds={
  neofetch:function(){print('OS: eDEX Xbox\nHost: Xbox One S\nShell: eDEX\nUser: H4YZ1N')},
  sound:function(){beep(880,0.1);setTimeout(function(){beep(1320,0.1)},120);print('sound ok')},
  boot:function(){location.reload()},
- exit:function(){print('use o botão Xbox pra sair')}
+ exit:function(){print('use o botão Xbox pra sair')},
+ nmap:function(){print('nmap simulado: 192.168.20.33 Xbox One S\n11443/tcp open Device Portal\nUso real só na tua rede/labs.')},
+ sqlmap:function(){print('sqlmap simulado: testa injeção SQL em labs autorizados.\nEx: sqlmap -u http://localhost/lab?id=1 --batch')},
+ hydra:function(){print('hydra simulado: força bruta só em lab teu.\nEx: hydra -l admin -P wordlist.txt localhost http-get')},
+ wpscan:function(){print('wpscan simulado: enumera WordPress em site teu/autorizado.')},
+ gobuster:function(){print('gobuster simulado: descobre pastas em servidor teu/lab.')},
+ nikto:function(){print('nikto simulado: scanner web pra servidor teu/lab.')},
+ john:function(){print('john simulado: quebra hash que é teu, em lab.')},
+ hashcat:function(){print('hashcat simulado: GPU hash, só hash teu/autorizado.')},
+ aircrack:function(){print('aircrack simulado: Wi-Fi só na tua rede.')},
+ metasploit:function(){print('metasploit simulado: framework de pentest em labs autorizados.')}
 };
 function run(){
  var parts=line.trim().split(' '),cmd=(parts[0]||'').toLowerCase();
