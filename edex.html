@@ -22,7 +22,7 @@ h3{margin:0 0 8px;color:#5df;font-size:13px;letter-spacing:3px}
   <p>NETWORK</p><div class="bar"><div class="fill" id="net"></div></div>
   <p>DISK</p><div class="bar"><div class="fill" id="disk" style="width:62%"></div></div></div>
  <div class="panel"><h3>TERMINAL</h3><div id="term"></div></div>
- <div class="panel"><h3>STATUS</h3><p id="date"></p><p>USER: H4YZ1N</p><p>SHELL: eDEX</p>
+ <div class="panel"><h3>STATUS</h3><p id="date"></p><p>USER: H4YZ1N</p><p>SHELL: H4Dex</p>
   <p>UPTIME: <span id="up">0</span>s</p><p>THEME: kali</p><pre style="color:#5df">  /\_/\
  ( o.o )
   &gt; ^ &lt; KALI</pre><p>SOUND: on</p></div>
@@ -33,7 +33,11 @@ var AC=null;
 function beep(f,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
  var o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;
  g.gain.value=0.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||0.05))}catch(e){}}
-var bootLines=['eDEX-UI boot sequence','Checking system ............ OK','Loading modules ............ OK',
+var bootLines=['   /\
+  /  \
+ | H4 |  H4Dex-UI
+  \  /
+   \/','Checking system ............ OK','Loading modules ............ OK',
  'Mounting filesystem ........ OK','Starting terminal .......... OK','Welcome, H4YZ1N',''];
 var boot=document.getElementById('boot'),bi=0;
 var bt=setInterval(function(){
@@ -50,8 +54,8 @@ var cmds={
  clear:function(){term.textContent=''},
  date:function(){print(new Date().toLocaleString('pt-BR'))},
  whoami:function(){print('H4YZ1N · @XzFelipeZs')},
- xbox:function(){print('Xbox One S · DevMode · eDEX-UI')},
- neofetch:function(){print('OS: eDEX Xbox\nHost: Xbox One S\nShell: eDEX\nUser: H4YZ1N')},
+ xbox:function(){print('Xbox One S · DevMode · H4Dex-UI')},
+ neofetch:function(){print('OS: H4Dex-UI Xbox\nHost: Xbox One S\nShell: H4Dex\nUser: H4YZ1N')},
  sound:function(){beep(880,0.1);setTimeout(function(){beep(1320,0.1)},120);print('sound ok')},
  boot:function(){location.reload()},
  exit:function(){print('use o botão Xbox pra sair')},
