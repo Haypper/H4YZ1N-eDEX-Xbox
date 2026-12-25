@@ -33,11 +33,7 @@ var AC=null;
 function beep(f,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
  var o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;
  g.gain.value=0.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||0.05))}catch(e){}}
-var bootLines=['   /\
-  /  \
- | H4 |  H4Dex-UI
-  \  /
-   \/','Checking system ............ OK','Loading modules ............ OK',
+var bootLines=['  [ H4 ]','  H4Dex-UI','','Checking system ............ OK','Loading modules ............ OK',
  'Mounting filesystem ........ OK','Starting terminal .......... OK','Welcome, H4YZ1N',''];
 var boot=document.getElementById('boot'),bi=0;
 var bt=setInterval(function(){
