@@ -46,7 +46,8 @@ function prompt(){term.textContent+='H4YZ1N@xbox:~$ ';term.scrollTop=term.scroll
 function print(s){term.textContent+=s+'\n';term.scrollTop=term.scrollHeight}
 var cmds={
  help:function(){print('help clear date whoami xbox echo neofetch sound boot exit')
-  print('kali: nmap sqlmap hydra wpscan gobuster nikto john hashcat aircrack metasploit')},
+  print('kali: nmap sqlmap hydra wpscan gobuster nikto john hashcat aircrack metasploit')
+  print('osint: osint | osint email x | osint usuario x | osint dominio x | osint ip x')},
  clear:function(){term.textContent=''},
  date:function(){print(new Date().toLocaleString('pt-BR'))},
  whoami:function(){print('H4YZ1N · @XzFelipeZs')},
@@ -64,12 +65,15 @@ var cmds={
  john:function(){print('john simulado: quebra hash que é teu, em lab.')},
  hashcat:function(){print('hashcat simulado: GPU hash, só hash teu/autorizado.')},
  aircrack:function(){print('aircrack simulado: Wi-Fi só na tua rede.')},
- metasploit:function(){print('metasploit simulado: framework de pentest em labs autorizados.')}
+ metasploit:function(){print('metasploit simulado: framework de pentest em labs autorizados.')},
+ osint:function(){toggleOsint(true);print('OSINT aberto: clica numa ferramenta ou busca.')}
 };
 function run(){
  var parts=line.trim().split(' '),cmd=(parts[0]||'').toLowerCase();
  print('');
  if(cmd==='echo')print(parts.slice(1).join(' '));
+ else if(cmd==='osint'&&parts[1])osintCmd(parts.slice(1));
+ else if(cmd==='ajuda')cmds.help();
  else if(cmds[cmd])cmds[cmd]();
  else if(cmd)print('comando não encontrado: '+cmd);
  line='';prompt();
@@ -93,4 +97,51 @@ setInterval(function(){
  document.getElementById('mem').style.width=(40+Math.random()*30)+'%';
  document.getElementById('net').style.width=(10+Math.random()*60)+'%';
 },1000);
+</script>
+<div id="osint" style="display:none;position:fixed;inset:3.5vh 3.5vw;background:#000;border:1px solid #0ff;z-index:9;padding:14px;overflow:auto;color:#0f6;font-family:monospace">
+ <div style="display:flex;justify-content:space-between;align-items:center">
+  <b style="color:#0ff">OSINT // H4YZ1N — ferramentas</b>
+  <button onclick="toggleOsint(false)" style="background:#111;color:#0ff;border:1px solid #0ff;padding:8px 14px">FECHAR</button></div>
+ <input id="osintq" placeholder="buscar ferramenta, email, usuário, domínio, IP..." style="width:100%;margin:12px 0;padding:12px;background:#111;color:#0f6;border:1px solid #0f6;font-size:16px">
+ <div id="osintcats"></div><div id="osintlist" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px"></div>
+</div>
+<button onclick="toggleOsint(true)" style="position:fixed;right:4vw;bottom:4vh;z-index:8;background:#111;color:#0ff;border:1px solid #0ff;padding:14px 18px;font-family:monospace">OSINT</button>
+<script>
+var TOOLS=[
+['CyberChef','Ferramentas','https://gchq.github.io/CyberChef'],['Have I Been Pwned','Vazamentos','https://haveibeenpwned.com'],
+['Dehashed','Vazamentos','https://dehashed.com'],['Intelligence X','Vazamentos','https://intelx.io'],
+['Hashes.com','Vazamentos','https://hashes.com'],['CrackStation','Vazamentos','https://crackstation.net'],
+['EmailRep','Email','https://emailrep.io'],['Hunter Verifier','Email','https://hunter.io/email-verifier'],
+['Epieos','Email','https://epieos.com'],['CheckUsernames','Usuário','https://checkusernames.com'],
+['KnowEm','Usuário','https://knowem.com'],['Sherlock','Usuário','https://github.com/sherlock-project/sherlock'],
+['Maigret','Usuário','https://github.com/soxoj/maigret'],['WhatsMyName','Usuário','https://whatsmyname.app'],
+['crt.sh','Domínio/IP','https://crt.sh'],['DNSDumpster','Domínio/IP','https://dnsdumpster.com'],
+['BuiltWith','Domínio/IP','https://builtwith.com'],['CentralOps','Domínio/IP','https://centralops.net/co/'],
+['Shodan InternetDB','Domínio/IP','https://internetdb.shodan.io'],['FOFA','Domínio/IP','https://fofa.info'],
+['Checkphish','Domínio/IP','https://checkphish.ai'],['Unfurl','Ferramentas','https://dfir.blog/unfurl/'],
+['FotoForensics','Imagens','https://fotoforensics.com'],['Google Imagens','Imagens','https://images.google.com'],
+['Carrier Lookup','Telefone','https://carrierlookup.com'],['PhoneInfoga','Telefone','https://github.com/sundowndev/phoneinfoga'],
+['Discord ID','Social','https://discord.id'],['Disboard','Social','https://disboard.org'],
+['Archive.is','Busca','https://archive.is'],['DuckDuckGo','Busca','https://duckduckgo.com'],
+['IntelTechniques','Busca','https://inteltechniques.com/tools/'],['Ahmia','Rede Oculta','https://ahmia.fi'],
+['Canary Tokens','Ferramentas','https://canarytokens.org'],['ExplainShell','Ferramentas','https://explainshell.com']];
+var cat='TODAS';
+function toggleOsint(o){document.getElementById('osint').style.display=o?'block':'none';if(o)renderOsint()}
+function renderOsint(){
+ var q=(document.getElementById('osintq').value||'').toLowerCase();
+ var cats=['TODAS','Pessoas','Usuário','Email','Telefone','Social','Domínio/IP','Imagens','Busca','Vazamentos','Ferramentas','Rede Oculta'];
+ document.getElementById('osintcats').innerHTML=cats.map(function(c){
+  return '<button onclick="cat=\''+c+'\';renderOsint()" style="margin:3px;background:'+(cat===c?'#0ff':'#111')+';color:'+(cat===c?'#000':'#0ff')+';border:1px solid #0ff;padding:7px 10px">'+c+'</button>'}).join('');
+ document.getElementById('osintlist').innerHTML=TOOLS.filter(function(t){
+  return (cat==='TODAS'||t[1]===cat)&&(!q||(t[0]+' '+t[1]).toLowerCase().indexOf(q)>-1)}).map(function(t){
+  return '<a href="'+t[2]+'" style="display:block;border:1px solid #0f6;padding:14px;color:#0f6;text-decoration:none"><b style="color:#0ff">'+t[0]+'</b><br>'+t[1]+'<br>LANÇAR ↗</a>'}).join('')||'<p>nenhuma ferramenta</p>';
+}
+document.getElementById('osintq').addEventListener('input',renderOsint);
+function osintCmd(a){
+ var tipo=(a[0]||'').toLowerCase(),v=encodeURIComponent(a.slice(1).join(' '));
+ var map={email:'https://haveibeenpwned.com/account/'+v,usuario:'https://whatsmyname.app/?q='+v,
+ dominio:'https://crt.sh/?q='+v,ip:'https://internetdb.shodan.io/'+v,telefone:'https://carrierlookup.com/'};
+ if(map[tipo]){print('abrindo OSINT '+tipo+'...');location.href=map[tipo]}
+ else print('uso: osint email|usuario|dominio|ip|telefone <valor>');
+}
 </script></body></html>
